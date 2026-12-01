@@ -2,67 +2,6 @@
 
 Shodan — це пошукова система для підключених до інтернету пристроїв. Уся платформа Shodan (сканування, пошук IP, запити та потокова передача даних) доступна для розробників.
 
-> **Передумови**  
-> У вашій системі мають бути встановлені пакети `python3-pip`, `python3-venv` та `python3-wheel`.  
-> Якщо ви пропустили цей крок раніше, виконайте такі команди для їх встановлення:
->
-> ```bash
-> cd ~/
-> sudo apt update
-> sudo apt install python3-pip python3-venv python3-wheel
-> sudo apt install pipx
-> ```
-
-## Інсталяція Shodan
-
-Ви можете встановити CLI-утиліту Shodan за допомогою системного менеджера пакетів:
-
-```bash
-cd ~/
-sudo apt install python3-shodan
-```
-
-> **Примітка щодо віртуальних середовищ**  
-> Ви також можете ізолювати інсталяцію, створивши віртуальне середовище:
->
-> ```bash
-> python3 -m venv my_shodan_env
-> source my_shodan_env/bin/activate
-> pip install shodan
-> ```
-
-Після завершення встановлення перевірте працездатність утиліти командою:
-
-```bash
-shodan -h
-
-```
-
----
-
-## Огляд основних команд
-
-| Команда | Опис |
-| --- | --- |
-| **`count`** | Повертає кількість результатів для пошукового запиту.
-
- |
-| **`download`** | Шукає в Shodan та завантажує результати у файл, де кожен рядок є JSON-банером.
-
- |
-| **`host`** | Відображає інформацію про хост: його розташування, відкриті порти та організацію, якій належить IP.
-
- |
-| **`myip`** | Повертає вашу зовнішню IP-адресу.
-
- |
-| **`parse`** | Використовується для аналізу файлу, згенерованого командою `download`.
-
- |
-| **`search`** | Дозволяє шукати в Shodan та переглядати результати у зручному для терміналу вигляді.
-
- |
-
 ---
 
 ## Початок роботи
@@ -79,6 +18,7 @@ shodan -h
 shodan init <api_key>
 
 ```
+<img width="381" height="45" alt="image" src="https://github.com/user-attachments/assets/9750a2c4-fc6a-4df0-be11-ae3ecaee790a" />
 
 4. Тепер ви можете вивести свою зовнішню IP-адресу:
 
@@ -86,6 +26,7 @@ shodan init <api_key>
 shodan myip
 
 ```
+<img width="348" height="45" alt="image" src="https://github.com/user-attachments/assets/e97e514e-a7a3-4f68-a594-28d629a4aec1" />
 
 ---
 
@@ -101,19 +42,9 @@ shodan myip
 shodan count apache
 
 ```
+<img width="353" height="49" alt="image" src="https://github.com/user-attachments/assets/542db331-6de3-4d04-bfec-55bc2a49d96d" />
 
-### Розуміння лімітів та кредитів API
-
-Кількість IP-адрес, які ви можете сканувати або запитувати, визначається вашим тарифним планом API. Ви можете відстежувати свої ліміти через панель розробника на сайті або безпосередньо в CLI.
-
-В Shodan доступно 2 типи кредитів:
-
-* **Пошукові кредити (Query credits):** Використовуються, коли ви застосовуєте пошукові фільтри або запитуєте глибокі сторінки результатів. Наприклад, звичайний пошук `apache` на першій сторінці не витрачає кредити, тоді як використання фільтра на кшталт `product:mongodb` зніме 1 пошуковий кредит.
-
-
-* **Скануючі кредити (Scan credits):** Використовуються, коли ви надсилаєте запит Shodan на активне сканування певного IP або підмережі.
-
-
+### Перевірка лімітів та кредитів API
 
 Щоб перевірити поточний стан кредитів вашого акаунту, виконайте:
 
@@ -121,6 +52,7 @@ shodan count apache
 shodan info
 
 ```
+<img width="346" height="58" alt="image" src="https://github.com/user-attachments/assets/7ce21b1d-d9d8-4ed9-9ca3-89b4c804a9ed" />
 
 ### Використання фільтрів
 
@@ -130,6 +62,7 @@ shodan info
 shodan stats http.html:Apache google.com
 
 ```
+<img width="864" height="357" alt="image" src="https://github.com/user-attachments/assets/11c659b8-a9ab-43eb-bb84-032519ecccd2" />
 
 > **Підказка:** Повний перелік офіційних пошукових фільтрів можна знайти на [довідковій сторінці фільтрів Shodan](https://www.shodan.io/search/filters).
 > 
@@ -147,6 +80,7 @@ shodan stats http.html:Apache google.com
 ping -c 2 softserveinc.com
 
 ```
+<img width="861" height="133" alt="image" src="https://github.com/user-attachments/assets/ceaa6f5d-8442-41b1-ac48-ec5a6c674dad" />
 
 2. Отримайте інформацію про порти, що використовуються цим пристроєм (замініть `<ip_address>` на отриманий IP):
 
@@ -156,6 +90,7 @@ ping -c 2 softserveinc.com
 shodan stats --facets port net:<ip_address>
 
 ```
+<img width="872" height="190" alt="image" src="https://github.com/user-attachments/assets/24aa2e40-89cb-433c-af19-0181f76fcab5" />
 
 3. Отримайте інформацію про порти, що використовуються пристроями в межах усього діапазону підмережі `/24`:
 
@@ -165,6 +100,7 @@ shodan stats --facets port net:<ip_address>
 shodan stats --facets port net:<ip_address>/24
 
 ```
+<img width="868" height="189" alt="image" src="https://github.com/user-attachments/assets/ba561202-0041-4ca5-95c0-48e991e3a9a5" />
 
 ---
 
